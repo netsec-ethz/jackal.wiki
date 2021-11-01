@@ -11,7 +11,7 @@ It is important to note that the [original jackal project](https://github.com/or
 # Short term next steps
 
 ## MUC merge
-The first next step would be the merge the [Groupchat PR](https://github.com/netsec-ethz/jackal/pull/5). The two things needed for this are updating the scion/scionlab version used in the project, and doing the code review. Updating the scion/scionlab version also requires updating the scion integration test, which is currently failing.
+The first next step would be to merge the [Groupchat PR](https://github.com/netsec-ethz/jackal/pull/5). The two things needed for this are updating the scion/scionlab version used in the project, and doing the code review. Updating the scion/scionlab version also requires updating the scion integration test, which is currently failing.
 
 ## Locked groupchat room by default
 The [MUC extension specification](https://xmpp.org/extensions/xep-0045.html#createroom) requires every new room to be locked by default. Only upon the room owner configuring it, it becomes unlocked. However, since [profanity](https://profanity-im.github.io/) is the xmpp client used in the integration tests, and room unlocking doesn't work there, the rooms are currently [unlocked immediately](https://github.com/mmalesev/jackal/blob/25a1f25c294d53be6f90fa9010570c1cd71bd6fc/module/xep0045/room.go#L76). This needs to be updated once the profanity fixes this issue, or we decide to use a different client in the tests.
